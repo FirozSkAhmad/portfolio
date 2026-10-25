@@ -13,6 +13,14 @@ gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 gsap.ticker.lagSmoothing(0);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
+// The site should always open on the hero with its intro, so the browser must
+// not restore the previous scroll position on reload.
+ScrollTrigger.clearScrollMemory("manual");
+if (typeof window !== "undefined") {
+  window.scrollTo(0, 0);
+  window.addEventListener("pagehide", () => window.scrollTo(0, 0));
+}
+
 let lenis = null;
 // Touch scrolling is already native and smooth, and Lenis only smooths the
 // wheel, so phones skip it; scroll is locked with overflow instead.
