@@ -29,7 +29,7 @@ export const profile = {
   contact: {
     email: "shaikfirozahmad99@gmail.com",
     phone: "+91 63039 85485",
-    linkedin: "linkedin.com/in/shaik-firoz-ahmad-b0b77b242",
+    linkedin: "linkedin.com/in/shaik-firoz-ahmad",
     github: "github.com/FirozSkAhmad",
   },
 };
