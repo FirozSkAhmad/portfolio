@@ -35,7 +35,15 @@ has a transparent background (portrait framing, roughly 3:4); the scene reads th
 
 Motion respects `prefers-reduced-motion`.
 
+## SEO
+
+`seo/plugin.js` generates the search and sharing metadata at build time from `src/data/profile.js`:
+title and description, canonical URL, Open Graph and Twitter cards, JSON-LD (WebSite, ProfilePage and
+Person), a plain HTML copy of the page for crawlers that don't run JavaScript, plus `robots.txt`,
+`sitemap.xml` and `site.webmanifest`. The live domain is set in `SITE_URL` there. Share image, profile
+photo and icons are in `public/`.
+
 ## Deploy
 
-It's a static build, so Vercel, Netlify or GitHub Pages all work. On Vercel: import the repo, framework
-preset "Vite", build command `npm run build`, output directory `dist`.
+Hosted on Vercel at https://firozshaik.in. `vercel.json` sets the Vite build and long-lived caching for
+hashed assets; every push to `main` deploys automatically.
