@@ -4,15 +4,42 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#080606" />
-    <title>Shaik Firoz Ahmad | Software Developer</title>
-    <meta
-      name="description"
-      content="Shaik Firoz Ahmad is a software developer who builds applications end to end with Node.js, Express, MongoDB and React: FuelGenie, DressCode and MAC."
-    />
+    <!--seo-head-->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #080606;
+      }
+      /* Plain version of the page for crawlers and no-JS visitors; with
+         JavaScript on, the app replaces it before it would ever show. */
+      .seo-fallback {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 48px 20px;
+        font: 16px/1.65 system-ui, sans-serif;
+        color: #f3eeee;
+      }
+      .seo-fallback img {
+        border-radius: 50%;
+      }
+      .seo-fallback a {
+        color: #ff3d42;
+      }
+      .js .seo-fallback {
+        visibility: hidden;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--seo-content--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
