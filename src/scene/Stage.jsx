@@ -27,12 +27,14 @@ function TickerDriver() {
   return null;
 }
 
-// One fixed, transparent WebGL canvas behind the page. Each section drops a
-// <View> where it wants 3D, and the scene is drawn into that element's rect.
+// One fixed, transparent WebGL canvas behind the page (desktop only; see
+// Scene3D). Each section drops a <View> where it wants 3D, and the scene is
+// drawn into that element's rect.
 export default function Stage() {
-  // Resolution adapts to the device: it drops when frames come in slow and
-  // climbs back when there is headroom.
-  const [dpr, setDpr] = useState(Math.min(window.devicePixelRatio, 1.5));
+  // Sharp by default. On a machine that can't keep up, resolution drops once
+  // and stays there: switching back and forth would resize the canvas each
+  // time, which costs a frame and flickers.
+  const [dpr, setDpr] = useState(Math.min(window.devicePixelRatio, 2));
 
   return (
     <Canvas
@@ -45,12 +47,7 @@ export default function Stage() {
       style={{ position: "fixed", inset: 0, pointerEvents: "none" }}
     >
       <TickerDriver />
-      <PerformanceMonitor
-        onDecline={() => setDpr(1)}
-        onIncline={() => setDpr(Math.min(window.devicePixelRatio, 1.5))}
-        flipflops={3}
-        onFallback={() => setDpr(1)}
-      />
+      <PerformanceMonitor onDecline={() => setDpr((d) => Math.max(1, d * 0.75))} />
       <ClearPass />
       <View.Port />
     </Canvas>

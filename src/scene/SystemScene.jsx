@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { memo, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Edges, Line, PerspectiveCamera, Text } from "@react-three/drei";
 import * as THREE from "three";
@@ -130,7 +130,7 @@ function Link({ from, to, seed }) {
   );
 }
 
-export default function SystemScene() {
+function SystemScene() {
   const group = useRef();
   const look = useRef(new THREE.Vector3());
 
@@ -170,3 +170,7 @@ export default function SystemScene() {
     </>
   );
 }
+
+// The parent section re-renders whenever the active case changes; the scene
+// reads that from the store instead, so skip those re-renders.
+export default memo(SystemScene);

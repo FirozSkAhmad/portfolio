@@ -1,5 +1,6 @@
 import { Suspense, useRef } from "react";
-import { Preload, View } from "@react-three/drei";
+import { Preload } from "@react-three/drei";
+import Scene3D from "../scene/Scene3D";
 import { ArrowRight } from "lucide-react";
 import SectionHead from "./SectionHead";
 import { ClinicScene, ParcelScene, RouteScene } from "../scene/ProjectScenes";
@@ -44,12 +45,12 @@ export default function Projects() {
               >
                 <a className="project-card__link" href={p.href} onClick={onAnchorClick}>
                   <div className="project-card__frame">
-                    <View className="project-card__view" aria-hidden="true">
+                    <Scene3D className="project-card__view">
                       <Suspense fallback={null}>
                         <Scene index={i} />
                         <Preload all />
                       </Suspense>
-                    </View>
+                    </Scene3D>
                     <span className="project-card__status">{p.status}</span>
                   </div>
                   <div className="project-card__meta">

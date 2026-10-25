@@ -14,10 +14,20 @@ gsap.ticker.lagSmoothing(0);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 let lenis = null;
+// Touch scrolling is already native and smooth, and Lenis only smooths the
+// wheel, so phones skip it; scroll is locked with overflow instead.
+const touch = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+const lockPage = (locked) => {
+  document.documentElement.style.overflow = locked ? "hidden" : "";
+};
 
 export function useSmoothScroll() {
   useEffect(() => {
     if (store.reduced) return;
+    if (touch) {
+      lockPage(true); // until the preloader hands over
+      return () => lockPage(false);
+    }
     lenis = new Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 0.9 });
     if (import.meta.env.DEV) window.__lenis = lenis; // lets dev tooling jump between sections
     lenis.stop(); // the preloader starts it
@@ -33,7 +43,13 @@ export function useSmoothScroll() {
 }
 
 export function startScroll() {
-  lenis?.start();
+  if (lenis) lenis.start();
+  else lockPage(false);
+}
+
+export function stopScroll() {
+  if (lenis) lenis.stop();
+  else lockPage(true);
 }
 
 export function scrollToTarget(selector) {

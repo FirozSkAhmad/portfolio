@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { View } from "@react-three/drei";
+import Scene3D from "../scene/Scene3D";
 import { Globe } from "lucide-react";
 import HeroScene from "../scene/HeroScene";
 import Sparkle from "./Sparkle";
@@ -54,9 +54,9 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top" ref={root}>
-      <View className="hero__stage" aria-hidden="true">
+      <Scene3D className="hero__stage" maxDpr={3}>
         <HeroScene />
-      </View>
+      </Scene3D>
       <div className="hero__inner container">
         <div className="hero__copy">
           <p className="hero__hello">Hello, I&apos;m</p>

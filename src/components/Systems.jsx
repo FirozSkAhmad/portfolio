@@ -1,5 +1,6 @@
 import { Suspense, useRef, useState } from "react";
-import { Preload, View } from "@react-three/drei";
+import { Preload } from "@react-three/drei";
+import Scene3D from "../scene/Scene3D";
 import SectionHead from "./SectionHead";
 import SystemScene from "../scene/SystemScene";
 import { caseStudies } from "../data/profile";
@@ -80,12 +81,12 @@ export default function Systems() {
         </p>
         <div className="systems__grid" ref={grid}>
           <div className="systems__sticky">
-            <View className="systems__view" aria-hidden="true">
+            <Scene3D className="systems__view">
               <Suspense fallback={null}>
                 <SystemScene />
                 <Preload all />
               </Suspense>
-            </View>
+            </Scene3D>
             <p className="systems__legend" aria-hidden="true">
               <span>
                 <i /> Involved in this case

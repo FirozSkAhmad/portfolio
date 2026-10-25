@@ -1,5 +1,6 @@
 import { Suspense, useRef } from "react";
-import { Preload, View } from "@react-three/drei";
+import { Preload } from "@react-three/drei";
+import Scene3D from "../scene/Scene3D";
 import { ArrowRight, Mail, Phone } from "lucide-react";
 import Sparkle from "./Sparkle";
 import LaptopScene from "../scene/LaptopScene";
@@ -92,12 +93,12 @@ export default function Contact() {
             </li>
           ))}
         </ul>
-        <View className="contact__view" aria-hidden="true">
+        <Scene3D className="contact__view">
           <Suspense fallback={null}>
             <LaptopScene />
             <Preload all />
           </Suspense>
-        </View>
+        </Scene3D>
       </div>
     </section>
   );

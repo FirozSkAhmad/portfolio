@@ -9,6 +9,7 @@ import InfoBand from "./components/InfoBand";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Stage from "./scene/Stage";
+import { SPLIT_CANVASES } from "./scene/Scene3D";
 import { usePointer, useSmoothScroll } from "./lib/motion";
 
 export default function App() {
@@ -32,7 +33,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <Stage />
+      {!SPLIT_CANVASES && <Stage />}
       <div className="grain" aria-hidden="true" />
     </>
   );
