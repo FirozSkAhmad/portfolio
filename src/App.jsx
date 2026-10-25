@@ -1,6 +1,8 @@
 import Preloader from "./components/Preloader";
 import Cursor from "./components/Cursor";
 import Nav from "./components/Nav";
+import Hero from "./components/Hero";
+import Stage from "./scene/Stage";
 import { usePointer, useSmoothScroll } from "./lib/motion";
 
 export default function App() {
@@ -15,7 +17,10 @@ export default function App() {
       <Preloader />
       <Cursor />
       <Nav />
-      <main />
+      <main>
+        <Hero />
+      </main>
+      <Stage />
       <div className="grain" aria-hidden="true" />
     </>
   );
