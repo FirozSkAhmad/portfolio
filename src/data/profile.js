@@ -27,8 +27,7 @@ export const profile = {
     { value: 10, suffix: "+", label: "Products\ncontributed to" },
   ],
   contact: {
-    email: "shaikfirozahmad01@gmail.com",
-    phone: "+91 63039 85485",
+    email: "hello@firozshaik.in",
     linkedin: "linkedin.com/in/shaik-firoz-ahmad",
     github: "github.com/FirozSkAhmad",
   },

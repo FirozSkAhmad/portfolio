@@ -1,7 +1,7 @@
 import { Suspense, useRef } from "react";
 import { Preload } from "@react-three/drei";
 import Scene3D from "../scene/Scene3D";
-import { ArrowRight, Mail, Phone } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import Sparkle from "./Sparkle";
 import LaptopScene from "../scene/LaptopScene";
 import { profile } from "../data/profile";
@@ -44,10 +44,9 @@ export default function Contact() {
     { scope: root }
   );
 
-  const { email, phone, github, linkedin } = profile.contact;
+  const { email, github, linkedin } = profile.contact;
   const rows = [
     { label: "Email", icon: <Mail />, value: email, href: `mailto:${email}` },
-    { label: "Phone", icon: <Phone />, value: phone, href: `tel:${phone.replace(/\s/g, "")}` },
     { label: "LinkedIn", icon: <LinkedInIcon />, value: linkedin, href: `https://${linkedin}`, external: true },
     { label: "GitHub", icon: <GitHubIcon />, value: github, href: `https://${github}`, external: true },
   ].filter((r) => r.value);
