@@ -39,6 +39,7 @@ export default function Projects() {
             return (
               <article
                 className="project-card"
+                data-analytics-section={p.id}
                 key={p.id}
                 onPointerEnter={() => (store.hoverProject = i)}
                 onPointerLeave={() => (store.hoverProject = -1)}
@@ -84,3 +85,4 @@ export default function Projects() {
     </section>
   );
 }
+

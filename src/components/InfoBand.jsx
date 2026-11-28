@@ -25,7 +25,7 @@ export default function InfoBand() {
   );
 
   return (
-    <section className="section info" ref={root} aria-label="Education, skills and process">
+    <section data-analytics-section="info" className="section info" ref={root} aria-label="Education, skills and process">
       <div className="container">
       <div className="info__grid">
         <div className="info__col">
